@@ -1,0 +1,4 @@
+cat > pyproject.toml <<'EOF'
+[tool.vercel]
+entrypoint = "backend.app:app"
+EOF
