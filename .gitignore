@@ -41,3 +41,5 @@ sql_agent_graph.png
 
 try.py
 eval_progress.jsonl
+# Local Git metadata backup
+.git-parent-backup/
