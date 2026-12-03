@@ -3,9 +3,9 @@ from pydantic import BaseModel
 from typing import Optional
 from fastapi.middleware.cors import CORSMiddleware
 import datetime
-from backend.db_conn import db
+from db_conn import db
 import logging
-from backend.sql__A import ask
+from sql__A import ask
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -87,7 +87,7 @@ async def query_db(request: QueryRequest):
 @app.get('/tables', response_model=TableResponse)
 async def get_tables():
     try:
-        from backend.sql__A import toolkit
+        from sql__A import toolkit
 
         list_tables_tool = next(
             tool for tool in toolkit.get_tools()
@@ -109,7 +109,7 @@ async def get_tables():
 async def get_table_schema(table_name: str):
     """Get schema columns for a specific table"""
     try:
-        from backend.sql__A import toolkit
+        from sql__A import toolkit
         import re
 
         get_schema_tool = next(
