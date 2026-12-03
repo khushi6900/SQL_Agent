@@ -4,21 +4,29 @@ from langgraph.checkpoint.memory import MemorySaver
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
-from db_conn import db
+from backend.db_conn import db
+from sqlalchemy import event
 import os
 
 load_dotenv()
 
 HF_TOKEN = os.getenv("HUGGINGFACEHUB_API_TOKEN")
+_ALLOWED = ("select", "with", "pragma", "explain")
+
+@event.listens_for(db._engine, "before_cursor_execute")
+def _readonly_guard(conn, cursor, statement, parameters, context, executemany):
+    if not statement.lstrip().lower().startswith(_ALLOWED):
+        raise Exception(f"Only read-only queries are allowed. Attempted query: {statement}")
 
 # ===================================
 # 1. LLM
 # ===================================
 
 model = ChatGroq(
-    model="qwen/qwen3.8-27b",
+    model="openai/gpt-oss-20b",
     temperature=0,
     api_key=os.getenv("GROQ_API_KEY"),
+    max_retries=1,
 )
 
 # =================================== 
@@ -26,6 +34,8 @@ model = ChatGroq(
 # ===================================
 toolkit = SQLDatabaseToolkit(db=db, llm=model)
 tools = toolkit.get_tools()
+for t in tools:
+    t.handle_tool_error = True
 # print(tools)
 
 # """
@@ -57,6 +67,12 @@ database.
 
 To start you should ALWAYS look at the tables in the database to see what you
 can query. Do NOT skip this step.
+
+Available tools (use these exact names): sql_db_list_tables, sql_db_schema,
+sql_db_query_checker, sql_db_query. Always call sql_db_query_checker before sql_db_query.
+
+The sample rows returned by sql_db_schema are only examples of the data format.
+NEVER answer from them. You MUST run sql_db_query and answer only from its result.
 
 Then you should query the schema of the most relevant tables.
 """.format(

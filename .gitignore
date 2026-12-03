@@ -1,0 +1,43 @@
+# Python
+*.__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+backend\.venv
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Jupyter
+.ipynb_checkpoints/
+langchain_agent.ipynb
+
+# Images
+sql_agent_graph.png
+
+# Logs
+*.log
+
+try.py
+eval_progress.jsonl
