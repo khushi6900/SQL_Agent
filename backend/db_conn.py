@@ -2,7 +2,8 @@ import os
 from langchain_community.utilities import SQLDatabase
 
 # Get absolute path to the database file relative to script directory
-db_path = os.path.abspath("Chinook.db")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+db_path = os.path.join(BASE_DIR, "Chinook.db")
 print("Connecting to:", db_path)
 
 if not os.path.exists(db_path):
